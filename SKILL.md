@@ -34,8 +34,8 @@ tar -czf - -C ./dist . | curl --fail-with-body -sS -X POST https://hoge.md/drops
   --data-binary @-
 ```
 
-- **Optional params/headers:** `?slug=<name>` (only if user explicitly requested), `?ttl_days=1..365`, `?no_unpack=1` (keep archive intact), `-H 'X-Access-Password: <password>'`.
-- **Archives:** `.zip`/`.tar.gz` with a root `index.html`, `index.htm`, `index.md`, `index.markdown`, `README.md`, or `200.html` auto-unpack unless `?no_unpack=1` is set; otherwise stored intact. `multipart/form-data` is also supported.
+- **Optional params/headers:** `?slug=<name>` (only if user explicitly requested), `?ttl_days=1..365`, `-H 'X-Access-Password: <password>'`.
+- **Archives:** `.zip`/`.tar.gz` bundles require a root `index.html`, `index.htm`, `index.md`, `index.markdown`, `README.md`, or `200.html` and auto-unpack into a site (nested archives are not supported). `multipart/form-data` is also supported.
 - **Manage (`Authorization: Bearer $EDIT_KEY`):**
   - `GET /drops/{slug}` — inspect metadata and file manifest
   - `PUT /drops/{slug}` — replace content in place or reclaim an expired custom slug (preserves TTL when `?ttl_days=` is omitted; resend `-H 'X-Access-Password: <password>'` for protected drops)
